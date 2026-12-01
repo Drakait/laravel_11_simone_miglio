@@ -6,6 +6,19 @@ use App\Models\Article;
 use App\Http\Requests\ArticleRequest;
 // use Illuminate\Support\Facades\Storage; 
 
+// Nota: ho impostato FILESYSTEM_DISK=public nel .env, perché con Laravel 13 il disco
+// predefinito è privato e il comando visto a lezione, store('public/img'), non rendeva
+// le immagini raggiungibili dal browser.
+// In update() e destroy() ho lasciato commentato un blocco con Storage::disk('public')->delete(),
+// che a lezione non abbiamo visto. Serve a cancellare dal disco l'immagine vecchia quando un
+// articolo viene modificato o eliminato, così non restano file inutilizzati in storage.
+// L'immagine di default (img/default.jpg) non viene mai cancellata, perché è condivisa da
+// tutti gli articoli senza foto. Per riattivarlo basta togliere i commenti ai blocchi e
+// all'use di Storage in cima al file.
+
+
+
+
 class ArticleController extends Controller
 {
     public function index()
