@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Http\Requests\ArticleRequest;
-use Illuminate\Support\Facades\Storage;
+// use Illuminate\Support\Facades\Storage; 
 
 class ArticleController extends Controller
 {
@@ -29,7 +29,7 @@ class ArticleController extends Controller
         ];
 
         if ($request->file('img')) {
-            $data['img'] = $request->file('img')->store('img', 'public');
+            $data['img'] = $request->file('img')->store('public/img');
         }
 
         Article::create($data);
@@ -57,10 +57,10 @@ class ArticleController extends Controller
         ];
 
         if ($request->file('img')) {
-            if ($article->img !== 'img/default.jpg') {
-                Storage::disk('public')->delete($article->img);
-            }
-            $data['img'] = $request->file('img')->store('img', 'public');
+            // if ($article->img !== 'img/default.jpg') {
+            //     Storage::disk('public')->delete($article->img);
+            // }
+            $data['img'] = $request->file('img')->store('public/img');
         }
 
         $article->update($data);
@@ -70,9 +70,9 @@ class ArticleController extends Controller
 
     public function destroy(Article $article)
     {
-        if ($article->img !== 'img/default.jpg') {
-            Storage::disk('public')->delete($article->img);
-        }
+        // if ($article->img !== 'img/default.jpg') {
+        //     Storage::disk('public')->delete($article->img);
+        // }
 
         $article->delete();
 

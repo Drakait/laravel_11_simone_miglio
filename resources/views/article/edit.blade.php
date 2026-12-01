@@ -29,7 +29,7 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Immagine attuale</label>
-                        <img src="{{ asset('storage/' . $article->img) }}" class="img-fluid rounded-4 d-block mb-2" alt="{{ $article->title }}">
+                        <img src="{{ Storage::url($article->img) }}" class="img-fluid rounded-4 d-block mb-2" alt="{{ $article->title }}">
                         <label for="img" class="form-label">Cambia immagine (facoltativo)</label>
                         <input name="img" type="file" class="form-control" id="img">
                     </div>

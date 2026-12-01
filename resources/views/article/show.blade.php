@@ -3,7 +3,7 @@
         <div class="row justify-content-center my-5">
             <div class="col-12 col-lg-8">
                 <div class="glass overflow-hidden">
-                    <img src="{{ asset('storage/' . $article->img) }}" class="show-cover" alt="{{ $article->title }}">
+                    <img src="{{ Storage::url($article->img) }}" class="show-cover" alt="{{ $article->title }}">
                     <div class="p-4">
                         <h1>{{ $article->title }}</h1>
                         <h4 class="text-body-secondary">{{ $article->subtitle }}</h4>
