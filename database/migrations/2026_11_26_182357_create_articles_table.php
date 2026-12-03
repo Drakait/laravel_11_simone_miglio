@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('subtitle');
-            $table->string('author');
             $table->text('body');
             $table->string('img')->default('img/default.jpg');
             $table->timestamps();

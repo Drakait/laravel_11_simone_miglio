@@ -19,10 +19,6 @@
                         <input name="subtitle" type="text" class="form-control" id="subtitle" value="{{ old('subtitle') }}">
                     </div>
                     <div class="mb-3">
-                        <label for="author" class="form-label">Autore</label>
-                        <input name="author" type="text" class="form-control" id="author" value="{{ old('author') }}">
-                    </div>
-                    <div class="mb-3">
                         <label for="body" class="form-label">Testo</label>
                         <textarea name="body" id="body" cols="30" rows="8" class="form-control">{{ old('body') }}</textarea>
                     </div>

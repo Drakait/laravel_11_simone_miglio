@@ -6,15 +6,13 @@ use App\Models\Article;
 use App\Http\Requests\ArticleRequest;
 // use Illuminate\Support\Facades\Storage; 
 
-// Nota: ho impostato FILESYSTEM_DISK=public nel .env, perché con Laravel 13 il disco
-// predefinito è privato e il comando visto a lezione, store('public/img'), non rendeva
-// le immagini raggiungibili dal browser.
+// Nota: il salvataggio usa store('img', 'public') perché con Laravel 13 la sintassi
+// store('public/img') non memorizza correttamente l'immagine.
 // In update() e destroy() ho lasciato commentato un blocco con Storage::disk('public')->delete(),
-// che a lezione non abbiamo visto. Serve a cancellare dal disco l'immagine vecchia quando un
-// articolo viene modificato o eliminato, così non restano file inutilizzati in storage.
-// L'immagine di default (img/default.jpg) non viene mai cancellata, perché è condivisa da
-// tutti gli articoli senza foto. Per riattivarlo basta togliere i commenti ai blocchi e
-// all'use di Storage in cima al file.
+// che serve a cancellare dal disco l'immagine vecchia quando un articolo viene modificato
+// o eliminato, così non restano file inutilizzati in storage. L'immagine di default
+// (img/default.jpg) non viene mai cancellata, perché è condivisa da tutti gli articoli
+// senza foto. 
 
 
 
@@ -37,12 +35,11 @@ class ArticleController extends Controller
         $data = [
             'title' => $request->title,
             'subtitle' => $request->subtitle,
-            'author' => $request->author,
             'body' => $request->body,
         ];
 
         if ($request->file('img')) {
-            $data['img'] = $request->file('img')->store('public/img');
+            $data['img'] = $request->file('img')->store('img', 'public');
         }
 
         Article::create($data);
@@ -65,7 +62,6 @@ class ArticleController extends Controller
         $data = [
             'title' => $request->title,
             'subtitle' => $request->subtitle,
-            'author' => $request->author,
             'body' => $request->body,
         ];
 
@@ -73,7 +69,7 @@ class ArticleController extends Controller
             // if ($article->img !== 'img/default.jpg') {
             //     Storage::disk('public')->delete($article->img);
             // }
-            $data['img'] = $request->file('img')->store('public/img');
+            $data['img'] = $request->file('img')->store('img', 'public');
         }
 
         $article->update($data);

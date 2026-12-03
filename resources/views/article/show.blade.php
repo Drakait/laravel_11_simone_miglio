@@ -7,7 +7,7 @@
                     <div class="p-4">
                         <h1>{{ $article->title }}</h1>
                         <h4 class="text-body-secondary">{{ $article->subtitle }}</h4>
-                        <p class="text-body-secondary">di {{ $article->author }} · {{ $article->created_at->format('d/m/Y') }}</p>
+                        <p class="text-body-secondary">{{ $article->created_at->format('d/m/Y') }}</p>
                         <p>{{ $article->body }}</p>
 
                         <div class="d-flex flex-wrap gap-2 mt-4">
